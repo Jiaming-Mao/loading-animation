@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layer 01 - Background</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: #0f0f10;
+      overflow: hidden;
+    }
+
+    /* 固定舞台尺寸：与原画布保持一致（1440x900） */
+    .stage {
+      position: relative;
+      width: 1440px;
+      height: 900px;
+      overflow: hidden;
+    }
+
+    /* 2x 背景图缩小到 1/2，最终等效 1440x900 */
+    .background {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: block;
+      width: auto;
+      height: auto;
+      transform: scale(0.5);
+      transform-origin: top left;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <img class="background" src="asset/Workflow-2x.png" alt="Workflow Background">
+  </div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layer 05 - Edge Color Rotate</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: #0f0f10;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage {
+      position: relative;
+      width: 1440px;
+      height: 900px;
+      overflow: hidden;
+    }
+
+    .edge-glow-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 0 8px 0 0;
+      overflow: hidden;
+    }
+
+    @keyframes edge-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 边缘颜色旋转层（30px 厚度） */
+    .edge-color-rotate {
+      position: absolute;
+      inset: 0;
+      border-radius: 0 8px 0 0;
+      pointer-events: none;
+
+      -webkit-mask-image:
+        linear-gradient(to bottom,
+          white 0px,
+          rgba(255,255,255,0.8) 6px,
+          rgba(255,255,255,0.6) 12px,
+          rgba(255,255,255,0.3) 24px,
+          rgba(255,255,255,0.1) 40px,
+          rgba(255,255,255,0) 60px,
+          transparent 60px
+        ),
+        linear-gradient(to top,
+          white 0px,
+          rgba(255,255,255,0.8) 6px,
+          rgba(255,255,255,0.6) 12px,
+          rgba(255,255,255,0.3) 24px,
+          rgba(255,255,255,0.1) 40px,
+          rgba(255,255,255,0) 60px,
+          transparent 60px
+        ),
+        linear-gradient(to right,
+          white 0px,
+          rgba(255,255,255,0.8) 6px,
+          rgba(255,255,255,0.6) 12px,
+          rgba(255,255,255,0.3) 24px,
+          rgba(255,255,255,0.1) 40px,
+          rgba(255,255,255,0) 60px,
+          transparent 60px
+        ),
+        linear-gradient(to left,
+          white 0px,
+          rgba(255,255,255,0.8) 6px,
+          rgba(255,255,255,0.6) 12px,
+          rgba(255,255,255,0.3) 24px,
+          rgba(255,255,255,0.1) 40px,
+          rgba(255,255,255,0) 60px,
+          transparent 60px
+        );
+      mask-image:
+        linear-gradient(to bottom,
+          white 0px,
+          rgba(255,255,255,0.8) 6px,
+          rgba(255,255,255,0.6) 12px,
+          rgba(255,255,255,0.3) 24px,
+          rgba(255,255,255,0.1) 40px,
+          rgba(255,255,255,0) 60px,
+          transparent 60px
+        ),
+        linear-gradient(to top,
+          white 0px,
+          rgba(255,255,255,0.8) 6px,
+          rgba(255,255,255,0.6) 12px,
+          rgba(255,255,255,0.3) 24px,
+          rgba(255,255,255,0.1) 40px,
+          rgba(255,255,255,0) 60px,
+          transparent 60px
+        ),
+        linear-gradient(to right,
+          white 0px,
+          rgba(255,255,255,0.8) 6px,
+          rgba(255,255,255,0.6) 12px,
+          rgba(255,255,255,0.3) 24px,
+          rgba(255,255,255,0.1) 40px,
+          rgba(255,255,255,0) 60px,
+          transparent 60px
+        ),
+        linear-gradient(to left,
+          white 0px,
+          rgba(255,255,255,0.8) 6px,
+          rgba(255,255,255,0.6) 12px,
+          rgba(255,255,255,0.3) 24px,
+          rgba(255,255,255,0.1) 40px,
+          rgba(255,255,255,0) 60px,
+          transparent 60px
+        );
+
+      -webkit-mask-composite: source-over;
+      mask-composite: add;
+      filter: blur(8px);
+      opacity: 0.5;
+    }
+
+    .edge-color-rotate::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+
+      background: conic-gradient(
+        from 180deg at 50% 50%,
+        #48E4FF 0deg,
+        #48E4FF 45.44deg,
+        rgba(65, 176, 255, 0.67) 167.32deg,
+        #F75BFF 223.39deg,
+        rgba(65, 176, 255, 0.50) 287.08deg,
+        #48E4FF 360deg
+      );
+
+      animation: edge-rotate 4000ms linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="edge-glow-container">
+      <div class="edge-color-rotate"></div>
+    </div>
+  </div>
+</body>
+</html>

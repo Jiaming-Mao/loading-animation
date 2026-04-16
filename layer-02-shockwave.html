@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layer 02 - Shockwave</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: #0f0f10;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage {
+      position: relative;
+      width: 1440px;
+      height: 900px;
+      overflow: hidden;
+    }
+
+    /* 冲击波层 */
+    .shockwave {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 140%;
+      height: auto;
+      will-change: transform, opacity;
+      transform: translate3d(-50%, calc(100% + 50px), 0);
+      animation: shockwave-animation 11000ms linear infinite;
+      opacity: 0.3;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes shockwave-animation {
+      0% {
+        transform: translate3d(-50%, calc(100% + 50px), 0);
+        opacity: 0.3;
+      }
+      45% {
+        transform: translate3d(-50%, calc(100% + 50px), 0);
+        opacity: 0.3;
+      }
+      54% {
+        transform: translate3d(-50%, calc(-100% - 50px), 0);
+        opacity: 0.8;
+        animation-timing-function: ease-out;
+      }
+      61.81% {
+        transform: translate3d(-50%, calc(-100% - 50px), 0);
+        opacity: 0;
+      }
+      61.82% {
+        transform: translate3d(-50%, calc(100% + 50px), 0);
+        opacity: 0;
+      }
+      100% {
+        transform: translate3d(-50%, calc(100% + 50px), 0);
+        opacity: 0.3;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <img class="shockwave" src="asset/冲击波.svg" alt="冲击波">
+  </div>
+</body>
+</html>

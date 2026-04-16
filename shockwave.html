@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冲击波动画</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      background: #0f0f10;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .shockwave {
+      position: absolute;
+      left: 50%;
+      top: 0;                 /* stable */
+      width: 140vw;
+      height: auto;
+      will-change: transform, opacity;
+      transform: translate3d(-50%, calc(100vh + 50px), 0);
+      animation: shockwave-animation 11000ms linear infinite;
+    }
+
+    @keyframes shockwave-animation {
+      0% {
+        transform: translate3d(-50%, calc(100vh + 50px), 0);
+        opacity: 0.3;
+      }
+
+      45% {
+        transform: translate3d(-50%, calc(100vh + 50px), 0);
+        opacity: 0.3;
+      }
+
+      54% {
+        transform: translate3d(-50%, calc(-100% - 50px), 0);
+        opacity: 0.3;
+        animation-timing-function: ease-out;
+      }
+
+      61.81% {
+        transform: translate3d(-50%, calc(-100% - 50px), 0);
+        opacity: 0;
+      }
+
+      61.82% {
+        transform: translate3d(-50%, calc(100vh + 50px), 0);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translate3d(-50%, calc(100vh + 50px), 0);
+        opacity: 0.3;
+      }
+    }
+
+
+    /* ========== 点阵同心圆动画 ========== */
+    .dot-matrix-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .dot-matrix {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      
+      /* 3px × 3px 圆角矩形点阵，1px 圆角，6px 间距 */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Crect x='3' y='3' width='3' height='3' rx='1' ry='1' fill='white'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 9px 9px;
+      
+      /*
+        同心圆环形 Mask - 用百分比定义，更平滑的渐变
+        使用更多 color-stops 模拟高斯模糊效果
+      */
+      -webkit-mask-image: radial-gradient(
+        circle at center,
+        /* 内部空洞 */
+        transparent 0%,
+        transparent 20%,
+        /* 内边缘模糊 - 平滑过渡 */
+        rgba(255,255,255,0.02) 22%,
+        rgba(255,255,255,0.05) 24%,
+        rgba(255,255,255,0.1) 26%,
+        rgba(255,255,255,0.2) 28%,
+        rgba(255,255,255,0.35) 30%,
+        rgba(255,255,255,0.55) 32%,
+        rgba(255,255,255,0.75) 34%,
+        rgba(255,255,255,0.9) 35%,
+        white 36%,
+        /* 可见区域 */
+        white 42%,
+        /* 外边缘模糊 - 平滑过渡 */
+        rgba(255,255,255,0.9) 43%,
+        rgba(255,255,255,0.75) 44%,
+        rgba(255,255,255,0.55) 45%,
+        rgba(255,255,255,0.35) 46%,
+        rgba(255,255,255,0.2) 47%,
+        rgba(255,255,255,0.1) 48%,
+        rgba(255,255,255,0.05) 49%,
+        rgba(255,255,255,0.02) 49.5%,
+        transparent 50%
+      );
+      mask-image: radial-gradient(
+        circle at center,
+        /* 内部空洞 */
+        transparent 0%,
+        transparent 20%,
+        /* 内边缘模糊 - 平滑过渡 */
+        rgba(255,255,255,0.02) 22%,
+        rgba(255,255,255,0.05) 24%,
+        rgba(255,255,255,0.1) 26%,
+        rgba(255,255,255,0.2) 28%,
+        rgba(255,255,255,0.35) 30%,
+        rgba(255,255,255,0.55) 32%,
+        rgba(255,255,255,0.75) 34%,
+        rgba(255,255,255,0.9) 35%,
+        white 36%,
+        /* 可见区域 */
+        white 42%,
+        /* 外边缘模糊 - 平滑过渡 */
+        rgba(255,255,255,0.9) 43%,
+        rgba(255,255,255,0.75) 44%,
+        rgba(255,255,255,0.55) 45%,
+        rgba(255,255,255,0.35) 46%,
+        rgba(255,255,255,0.2) 47%,
+        rgba(255,255,255,0.1) 48%,
+        rgba(255,255,255,0.05) 49%,
+        rgba(255,255,255,0.02) 49.5%,
+        transparent 50%
+      );
+      -webkit-mask-size: 96px 96px;
+      mask-size: 96px 96px;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      
+      animation: ring-expand 5600ms linear infinite;
+    }
+
+    /*
+      点阵同心圆动画时间轴 (总时长 5600ms):
+      - 0ms ~ 1200ms: State 1 → State 2 (96px → 784px)
+      - 1200ms ~ 5200ms: State 2 → State 3 (784px → 3774px)
+      - 5200ms ~ 5600ms: State 3 → State 1 (dissolve 淡出)
+    */
+    @keyframes ring-expand {
+      /* State 1: 小圆 96px，透明 */
+      0% {
+        -webkit-mask-size: 96px 96px;
+        mask-size: 96px 96px;
+        opacity: 0;
+      }
+      /* State 2: 中圆 784px (21.43%)，50% 透明度 */
+      21.43% {
+        -webkit-mask-size: 784px 784px;
+        mask-size: 784px 784px;
+        opacity: 0.5;
+      }
+      /* State 3: 大圆 3774px (92.86%)，50% 透明度 */
+      92.86% {
+        -webkit-mask-size: 3774px 3774px;
+        mask-size: 3774px 3774px;
+        opacity: 1.0;
+      }
+      /* Dissolve 开始 */
+      92.87% {
+        -webkit-mask-size: 3774px 3774px;
+        mask-size: 3774px 3774px;
+        opacity: 1.0;
+      }
+      /* Dissolve 结束 */
+      99.99% {
+        -webkit-mask-size: 3774px 3774px;
+        mask-size: 3774px 3774px;
+        opacity: 0;
+      }
+      /* 重置到 State 1 */
+      100% {
+        -webkit-mask-size: 96px 96px;
+        mask-size: 96px 96px;
+        opacity: 0;
+      }
+    }
+
+    /* ========== 边缘旋转光带动画 ========== */
+    .edge-glow-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 0 16px 0 0; /* 仅右上角 16px 圆角 */
+      overflow: hidden;
+    }
+
+    /* 光带已注释掉，保留光源和颜色旋转 */
+    /*
+    .edge-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 0 16px 0 0;
+      
+      边框遮罩：只显示 3px 边框区域
+      -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+      mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 3px;
+    }
+
+    .edge-glow::before {
+      content: '';
+      position: absolute;
+      扩大范围以确保旋转时完全覆盖
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      
+      conic-gradient 从右上角 (45deg) 开始
+      两个对角同时亮，每个亮点 30 度渐变（最亮到透明），总共 60 度可见区域
+      background: conic-gradient(
+        from 45deg at 50% 50%,
+        右上角亮点 (0-30deg 渐变消失)
+        white 0deg,
+        rgba(255,255,255,0.7) 10deg,
+        rgba(255,255,255,0.3) 20deg,
+        transparent 30deg,
+        暗区
+        transparent 150deg,
+        左下角亮点 (150-210deg)
+        rgba(255,255,255,0.3) 160deg,
+        rgba(255,255,255,0.7) 170deg,
+        white 180deg,
+        rgba(255,255,255,0.7) 190deg,
+        rgba(255,255,255,0.3) 200deg,
+        transparent 210deg,
+        暗区
+        transparent 330deg,
+        回到右上角 (330-360deg 渐变出现)
+        rgba(255,255,255,0.3) 340deg,
+        rgba(255,255,255,0.7) 350deg,
+        white 360deg
+      );
+      
+      旋转动画：4000ms 完成 360 度 (每 1000ms 旋转 90 度)
+      animation: edge-rotate 4000ms linear infinite;
+    }
+    */
+
+    @keyframes edge-rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ========== 边缘光源层（30px 厚度） ========== */
+    .edge-glow-source {
+      position: absolute;
+      inset: 0;
+      border-radius: 0 16px 0 0;
+      pointer-events: none;
+      
+      /* 四边渐变遮罩：从边缘开始 30px 全程渐变 */
+      -webkit-mask-image:
+        /* 上边 */
+        linear-gradient(to bottom, white 0px, transparent 30px),
+        /* 下边 */
+        linear-gradient(to top, white 0px, transparent 30px),
+        /* 左边 */
+        linear-gradient(to right, white 0px, transparent 30px),
+        /* 右边 */
+        linear-gradient(to left, white 0px, transparent 30px);
+      mask-image:
+        linear-gradient(to bottom, white 0px, transparent 30px),
+        linear-gradient(to top, white 0px, transparent 30px),
+        linear-gradient(to right, white 0px, transparent 30px),
+        linear-gradient(to left, white 0px, transparent 30px);
+      -webkit-mask-composite: source-over;
+      mask-composite: add;
+      
+      /* 柔化光源边缘 */
+      filter: blur(8px);
+    }
+
+    .edge-glow-source::before {
+      content: '';
+      position: absolute;
+      /* 扩大范围以确保旋转时完全覆盖 */
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      
+      /*
+        与光带相同的角度范围，使用更多 color-stops 实现平滑渐变
+      */
+      background: conic-gradient(
+        from 45deg at 50% 50%,
+        /* 右上角光源 (0-30deg 平滑渐变消失) */
+        rgba(255,255,255,0.7) 0deg,
+        rgba(255,255,255,0.65) 3deg,
+        rgba(255,255,255,0.58) 6deg,
+        rgba(255,255,255,0.5) 9deg,
+        rgba(255,255,255,0.42) 12deg,
+        rgba(255,255,255,0.34) 15deg,
+        rgba(255,255,255,0.26) 18deg,
+        rgba(255,255,255,0.18) 21deg,
+        rgba(255,255,255,0.11) 24deg,
+        rgba(255,255,255,0.05) 27deg,
+        rgba(255,255,255,0.02) 29deg,
+        transparent 30deg,
+        /* 暗区 */
+        transparent 150deg,
+        /* 左下角光源 (150-210deg 平滑渐变) */
+        rgba(255,255,255,0.02) 151deg,
+        rgba(255,255,255,0.05) 153deg,
+        rgba(255,255,255,0.11) 156deg,
+        rgba(255,255,255,0.18) 159deg,
+        rgba(255,255,255,0.26) 162deg,
+        rgba(255,255,255,0.34) 165deg,
+        rgba(255,255,255,0.42) 168deg,
+        rgba(255,255,255,0.5) 171deg,
+        rgba(255,255,255,0.58) 174deg,
+        rgba(255,255,255,0.65) 177deg,
+        rgba(255,255,255,0.7) 180deg,
+        rgba(255,255,255,0.65) 183deg,
+        rgba(255,255,255,0.58) 186deg,
+        rgba(255,255,255,0.5) 189deg,
+        rgba(255,255,255,0.42) 192deg,
+        rgba(255,255,255,0.34) 195deg,
+        rgba(255,255,255,0.26) 198deg,
+        rgba(255,255,255,0.18) 201deg,
+        rgba(255,255,255,0.11) 204deg,
+        rgba(255,255,255,0.05) 207deg,
+        rgba(255,255,255,0.02) 209deg,
+        transparent 210deg,
+        /* 暗区 */
+        transparent 330deg,
+        /* 回到右上角 (330-360deg 平滑渐变出现) */
+        rgba(255,255,255,0.02) 331deg,
+        rgba(255,255,255,0.05) 333deg,
+        rgba(255,255,255,0.11) 336deg,
+        rgba(255,255,255,0.18) 339deg,
+        rgba(255,255,255,0.26) 342deg,
+        rgba(255,255,255,0.34) 345deg,
+        rgba(255,255,255,0.42) 348deg,
+        rgba(255,255,255,0.5) 351deg,
+        rgba(255,255,255,0.58) 354deg,
+        rgba(255,255,255,0.65) 357deg,
+        rgba(255,255,255,0.7) 360deg
+      );
+      
+      /* 与光带同步旋转 */
+      animation: edge-rotate 4000ms linear infinite;
+    }
+
+    /* ========== 边缘颜色旋转层（四边） ========== */
+    .edge-color-rotate {
+      position: absolute;
+      inset: 0;
+      border-radius: 0 16px 0 0;
+      pointer-events: none;
+      
+      /* 四边渐变遮罩：30px 全程渐变 */
+      -webkit-mask-image:
+        linear-gradient(to bottom, white 0px, transparent 30px),
+        linear-gradient(to top, white 0px, transparent 30px),
+        linear-gradient(to right, white 0px, transparent 30px),
+        linear-gradient(to left, white 0px, transparent 30px);
+      mask-image:
+        linear-gradient(to bottom, white 0px, transparent 30px),
+        linear-gradient(to top, white 0px, transparent 30px),
+        linear-gradient(to right, white 0px, transparent 30px),
+        linear-gradient(to left, white 0px, transparent 30px);
+      -webkit-mask-composite: source-over;
+      mask-composite: add;
+      
+      filter: blur(8px);
+      opacity: 0.5;
+    }
+
+    .edge-color-rotate::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      
+      /* 360 度颜色渐变（闭合循环） */
+      background: conic-gradient(
+        from 180deg at 50% 50%,
+        #48E4FF 0deg,
+        #48E4FF 45.44deg,
+        rgba(65, 176, 255, 0.67) 167.32deg,
+        #F75BFF 223.39deg,
+        rgba(65, 176, 255, 0.50) 287.08deg,
+        #48E4FF 360deg
+      );
+      
+      /* 与光带同步旋转 */
+      animation: edge-rotate 4000ms linear infinite;
+    }
+</style>
+</head>
+<body>
+  <!-- 冲击波层 -->
+  <img class="shockwave" src="asset/冲击波.svg" alt="冲击波">
+</body>
+</html>

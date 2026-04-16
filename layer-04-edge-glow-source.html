@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layer 04 - Edge Glow Source</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: #0f0f10;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage {
+      position: relative;
+      width: 1440px;
+      height: 900px;
+      overflow: hidden;
+    }
+
+    .edge-glow-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 0 8px 0 0;
+      overflow: hidden;
+    }
+
+    @keyframes edge-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 边缘光源层（30px 厚度） */
+    .edge-glow-source {
+      position: absolute;
+      inset: 0;
+      border-radius: 0 8px 0 0;
+      pointer-events: none;
+
+      -webkit-mask-image:
+        linear-gradient(to bottom, white 0px, transparent 30px),
+        linear-gradient(to top, white 0px, transparent 30px),
+        linear-gradient(to right, white 0px, transparent 30px),
+        linear-gradient(to left, white 0px, transparent 30px);
+      mask-image:
+        linear-gradient(to bottom, white 0px, transparent 30px),
+        linear-gradient(to top, white 0px, transparent 30px),
+        linear-gradient(to right, white 0px, transparent 30px),
+        linear-gradient(to left, white 0px, transparent 30px);
+      -webkit-mask-composite: source-over;
+      mask-composite: add;
+
+      filter: blur(8px);
+    }
+
+    .edge-glow-source::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+
+      background: conic-gradient(
+        from 45deg at 50% 50%,
+        rgba(255,255,255,0.7) 0deg,
+        rgba(255,255,255,0.65) 3deg,
+        rgba(255,255,255,0.58) 6deg,
+        rgba(255,255,255,0.5) 9deg,
+        rgba(255,255,255,0.42) 12deg,
+        rgba(255,255,255,0.34) 15deg,
+        rgba(255,255,255,0.26) 18deg,
+        rgba(255,255,255,0.18) 21deg,
+        rgba(255,255,255,0.11) 24deg,
+        rgba(255,255,255,0.05) 27deg,
+        rgba(255,255,255,0.02) 29deg,
+        transparent 30deg,
+        transparent 150deg,
+        rgba(255,255,255,0.02) 151deg,
+        rgba(255,255,255,0.05) 153deg,
+        rgba(255,255,255,0.11) 156deg,
+        rgba(255,255,255,0.18) 159deg,
+        rgba(255,255,255,0.26) 162deg,
+        rgba(255,255,255,0.34) 165deg,
+        rgba(255,255,255,0.42) 168deg,
+        rgba(255,255,255,0.5) 171deg,
+        rgba(255,255,255,0.58) 174deg,
+        rgba(255,255,255,0.65) 177deg,
+        rgba(255,255,255,0.7) 180deg,
+        rgba(255,255,255,0.65) 183deg,
+        rgba(255,255,255,0.58) 186deg,
+        rgba(255,255,255,0.5) 189deg,
+        rgba(255,255,255,0.42) 192deg,
+        rgba(255,255,255,0.34) 195deg,
+        rgba(255,255,255,0.26) 198deg,
+        rgba(255,255,255,0.18) 201deg,
+        rgba(255,255,255,0.11) 204deg,
+        rgba(255,255,255,0.05) 207deg,
+        rgba(255,255,255,0.02) 209deg,
+        transparent 210deg,
+        transparent 330deg,
+        rgba(255,255,255,0.02) 331deg,
+        rgba(255,255,255,0.05) 333deg,
+        rgba(255,255,255,0.11) 336deg,
+        rgba(255,255,255,0.18) 339deg,
+        rgba(255,255,255,0.26) 342deg,
+        rgba(255,255,255,0.34) 345deg,
+        rgba(255,255,255,0.42) 348deg,
+        rgba(255,255,255,0.5) 351deg,
+        rgba(255,255,255,0.58) 354deg,
+        rgba(255,255,255,0.65) 357deg,
+        rgba(255,255,255,0.7) 360deg
+      );
+
+      animation: edge-rotate 4000ms linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="edge-glow-container">
+      <div class="edge-glow-source"></div>
+    </div>
+  </div>
+</body>
+</html>
